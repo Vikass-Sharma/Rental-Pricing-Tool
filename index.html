@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentAI India · AI Rental Pricing Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-building"></i>
+            <span>RentAI</span>
+            <span class="nav-subtitle">Intelligent Pricing Platform</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-view="queue">
+                <i class="fas fa-list"></i> Task Queue
+            </a>
+            <a href="#" class="nav-link" data-view="workspace">
+                <i class="fas fa-calculator"></i> Pricing Workspace
+            </a>
+            <a href="#" class="nav-link" data-view="dashboard">
+                <i class="fas fa-chart-bar"></i> Dashboard
+            </a>
+        </div>
+        <div class="nav-user">
+            <div class="user-avatar">VS</div>
+            <div class="user-info">
+                <span class="user-name">Vikas Sharma</span>
+                <span class="user-role">Pricing Analyst</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- View: Task Queue -->
+        <div id="view-queue" class="view active">
+            <div class="view-header">
+                <h1>Pricing Task Queue</h1>
+                <div class="view-actions">
+                    <div class="filter-group">
+                        <select id="filter-region" class="filter-select">
+                            <option value="">All Regions</option>
+                            <option value="north">North India (Delhi NCR)</option>
+                            <option value="south">South India (Bangalore / Chennai)</option>
+                            <option value="east">East India (Kolkata)</option>
+                            <option value="west">West India (Mumbai / Pune)</option>
+                        </select>
+                        <select id="filter-type" class="filter-select">
+                            <option value="">All Types</option>
+                            <option value="new">New Listing</option>
+                            <option value="review">Rent Review</option>
+                        </select>
+                        <select id="filter-priority" class="filter-select">
+                            <option value="">All Priorities</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="task-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-pending">8</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-inprogress">2</span>
+                    <span class="stat-label">In Progress</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-completed">15</span>
+                    <span class="stat-label">Completed Today</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="stat-accuracy">94.2%</span>
+                    <span class="stat-label">Model Accuracy</span>
+                </div>
+            </div>
+            <div class="task-table-container">
+                <table class="task-table">
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Type</th>
+                            <th>Beds</th>
+                            <th>Task</th>
+                            <th>Priority</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="task-table-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- View: Pricing Workspace -->
+        <div id="view-workspace" class="view">
+            <div class="workspace-layout">
+                <!-- Left Panel: Property Details -->
+                <div class="panel panel-left">
+                    <div class="panel-header">
+                        <h2>Property Details</h2>
+                    </div>
+                    <div class="property-card" id="property-details">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="location-scores" id="location-scores">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Center Panel: Comparables & Price -->
+                <div class="panel panel-center">
+                    <div class="price-recommendation" id="price-recommendation">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="panel-header">
+                        <h2>Comparable Properties</h2>
+                        <button class="btn btn-outline" id="btn-add-comparable">
+                            <i class="fas fa-plus"></i> Add Comparable
+                        </button>
+                    </div>
+                    <div class="comparables-list" id="comparables-list">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="map-container" id="map-container">
+                        <div id="map"></div>
+                    </div>
+                    <!-- Explanation Section -->
+                    <div class="explanation-section" id="explanation-section">
+                        <div class="panel-header">
+                            <h2>Price Explanation</h2>
+                        </div>
+                        <div class="waterfall-chart" id="waterfall-chart">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <!-- Feedback Section -->
+                    <div class="feedback-section" id="feedback-section">
+                        <div class="panel-header">
+                            <h2>Confirm & Submit</h2>
+                        </div>
+                        <div class="feedback-form" id="feedback-form">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: AI Copilot -->
+                <div class="panel panel-right">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-robot"></i> AI Copilot</h2>
+                    </div>
+                    <div class="chat-container" id="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="chat-suggestions" id="chat-suggestions">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="chat-input-container">
+                            <textarea id="chat-input" placeholder="Ask me anything about this pricing..." rows="2"></textarea>
+                            <button class="btn btn-primary" id="btn-send-chat">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View: Dashboard -->
+        <div id="view-dashboard" class="view">
+            <div class="view-header">
+                <h1>Performance Dashboard</h1>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Model Accuracy (This Month)</h3>
+                    <div class="metric-large">94.2%</div>
+                    <div class="metric-trend positive"><i class="fas fa-arrow-up"></i> +1.3% vs last month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Average Time to Price</h3>
+                    <div class="metric-large">4.2 min</div>
+                    <div class="metric-trend positive"><i class="fas fa-arrow-down"></i> -38% vs baseline</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Analyst Override Rate</h3>
+                    <div class="metric-large">23%</div>
+                    <div class="metric-trend neutral"><i class="fas fa-minus"></i> Stable</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Average Void Period</h3>
+                    <div class="metric-large">16 days</div>
+                    <div class="metric-trend positive"><i class="fas fa-arrow-down"></i> -4 days vs Q1</div>
+                </div>
+                <div class="dashboard-card wide">
+                    <h3>Pricing Accuracy by Region</h3>
+                    <div class="region-bars">
+                        <div class="region-bar">
+                            <span class="region-name">North India (Delhi NCR)</span>
+                            <div class="bar-track"><div class="bar-fill" style="width: 96%"></div></div>
+                            <span class="bar-value">96%</span>
+                        </div>
+                        <div class="region-bar">
+                            <span class="region-name">South India (Bangalore / Chennai)</span>
+                            <div class="bar-track"><div class="bar-fill" style="width: 93%"></div></div>
+                            <span class="bar-value">93%</span>
+                        </div>
+                        <div class="region-bar">
+                            <span class="region-name">East India (Kolkata)</span>
+                            <div class="bar-track"><div class="bar-fill" style="width: 94%"></div></div>
+                            <span class="bar-value">94%</span>
+                        </div>
+                        <div class="region-bar">
+                            <span class="region-name">West India (Mumbai / Pune)</span>
+                            <div class="bar-track"><div class="bar-fill" style="width: 91%"></div></div>
+                            <span class="bar-value">91%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-card wide">
+                    <h3>Feedback Loop Health</h3>
+                    <div class="feedback-stats">
+                        <div class="fb-stat">
+                            <span class="fb-number">342</span>
+                            <span class="fb-label">Feedback Items (This Month)</span>
+                        </div>
+                        <div class="fb-stat">
+                            <span class="fb-number">89%</span>
+                            <span class="fb-label">Processed & Integrated</span>
+                        </div>
+                        <div class="fb-stat">
+                            <span class="fb-number">v3.4</span>
+                            <span class="fb-label">Current Model Version</span>
+                        </div>
+                        <div class="fb-stat">
+                            <span class="fb-number">12 Jun</span>
+                            <span class="fb-label">Next Retrain Date</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/copilot.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
